@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telco-troubleshooting-slm"
+version = "0.1.0"
+description = "Fine-tuning a Small Language Model for Telecom Troubleshooting"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+
+authors = [
+    {name = "Huawei Project Team"}
+]
+
+dependencies = [
+    "torch>=2.2.0",
+    "transformers>=4.45.0",
+    "datasets>=3.0.0",
+    "accelerate>=0.30.0",
+    "peft>=0.13.0",
+    "trl>=0.12.0",
+    "vllm>=0.6.0",
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "beautifulsoup4>=4.12.0",
+    "requests>=2.31.0",
+    "wandb>=0.16.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.0",
+    "loguru>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.29.0",
+    "pytest>=8.0.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+]
+
+evaluation = [
+    "rouge-score>=0.1.2",
+    "bert-score>=0.3.13",
+    "nltk>=3.8.0",
+    "sacrebleu>=2.4.0",
+]
+
+[project.scripts]
+telco-download = "src.data_collection.collector:main"
+telco-process = "src.data_collection.preprocessor:main"
+telco-train-sft = "src.fine_tuning.sft_trainer:main"
+telco-train-grpo = "src.fine_tuning.grpo_trainer:main"
+telco-evaluate = "src.evaluation.evaluator:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
